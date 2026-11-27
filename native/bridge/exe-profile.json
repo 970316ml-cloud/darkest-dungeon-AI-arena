@@ -1,0 +1,70 @@
+{
+  "exe_sha256": "f9d914ca1d7d9ad3ff4f151a46e4853e532ce1f5f109f700b0c1381a3f7e0d12",
+  "root_rva": "0x118e2c8",
+  "hero_vtable_rva": "0xe8a288",
+  "monster_vtable_rva": "0xea9480",
+  "buff_enum_rva": "0x2ab84d0",
+  "sdl_poll_iat_rva": "0xc72a38",
+  "confirm_vtable_rva": "0xed2d98",
+  "header_bytes": 5120,
+  "buff_stride": 1048,
+  "combat_skill_stride": 1296,
+  "actor_prefix_offsets": {
+    "rank": 4240,
+    "traits": 4692,
+    "stress": 4868,
+    "monster_guid": 4904,
+    "mode_primary": 2884,
+    "mode_mirror": 4688
+  },
+  "functions": {
+    "candidates": {
+      "rva": "0x5aa8c0",
+      "signature": "48895c2420488954241048894c240855"
+    },
+    "conditions": {
+      "rva": "0x5b23d0",
+      "signature": "4057415641574883ec604d8bf848899c"
+    },
+    "friendly_targets": {
+      "rva": "0x5ab6d0",
+      "signature": "488bc45553565741564157488d68a948"
+    },
+    "enemy_targets": {
+      "rva": "0x5abae0",
+      "signature": "488bc455535657415441554156415748"
+    },
+    "vector_assign": {
+      "rva": "0x477120",
+      "signature": "48895c2420555657415641574883ec20"
+    },
+    "vector_destroy": {
+      "rva": "0x233de0",
+      "signature": "40534883ec20488b11488bd94885d274"
+    },
+    "preview": {
+      "rva": "0x76c730",
+      "signature": "40534883ec20488b01488bd948897c24"
+    },
+    "confirm": {
+      "rva": "0x77f1a0",
+      "signature": "488b49088b91204b00004881c1984800"
+    },
+    "select_skill": {
+      "rva": "0x5cdf70",
+      "signature": "4056415441554883ec3048896c245845"
+    },
+    "ignore_launch": {
+      "rva": "0x47ca20",
+      "signature": "4c8bdc49895b185556574883ec6033ed"
+    },
+    "skill_count": {
+      "rva": "0x5d3fb0",
+      "signature": "40534883ec40488b05032fac004833c4"
+    },
+    "skill_get": {
+      "rva": "0x5d40b0",
+      "signature": "48895c2410574883ec40488b05ff2dac"
+    }
+  }
+}

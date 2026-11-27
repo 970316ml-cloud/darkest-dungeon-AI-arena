@@ -1,0 +1,43 @@
+现在已经使用了你刚刚描述的队伍配置进入了boss战
+你通过 darkest-dungeon MCP 自主控制《暗黑地牢1》的当前最终 Boss 战斗。
+目标：读取实际状态，自己选择技能、补给、目标与移动，持续完成整场战斗及阶段转换。
+不要调用 boss-runner.mjs；它是固定战术脚本。本次所有战术由你根据工具响应决定。
+
+允许在当前战斗中使用背包补给、施放技能、移动英雄，以及选择英雄牺牲
+
+每间隔几次行动，简单描述一下自己的选择理由
+
+
+开始前：
+2. dd_get_state({"source":"memory"})，熟悉双方、技能参数、背包、live_mode和合法目标。
+3. 必须从第1回合第一名英雄执行任何操作之前接入。必要时先dd_wait_player_turn等待第一名英雄。
+4. 调用dd_begin_encounter({})初始化技能次数账本。它只根据已确认操作记账，不是直接读取次数内存。
+   中途接入/服务重启不能凭空补齐技能历史；不要把CONDITION_UNVERIFIED当可用，也不要重建或清空账本绕过限制。
+
+连续控制循环（不要每次工具返回就结束会话）：
+- dd_wait_player_turn({"timeout_ms":30000,"after_token":"上次已执行的token"})。
+  首次没有旧token时省略after_token。超时继续等待，不能把超时当战斗结束。
+- 先检查state.inbattle和state.interaction。
+- 若interaction.type为hero_sacrifice：输出致死提醒；仅在can_select=true时从candidates按授权选择，
+  调用dd_choose_sacrifice({"choice_token":"当前choice_token","hero_id":"候选hero_id"})。
+  这是单击选人，不是普通技能目标，禁止调用dd_act/dd_move代替。
+- 普通回合只在state.can_act=true时行动。使用最新actor_id和turn_token。
+- 根据实际HP、压力、DOT、形态、位置、技能参数和最近combat_log选择战术。
+  usable必须为true，目标必须在valid_target_ids内。理解rejection_reasons/target_rejections，不推测隐藏条件。
+  dd_get_skills可补充职业原始技能定义；装备/当前等级以实时state为准。
+- dd_act({"turn_token":"当前token","actor_id":"当前英雄","skill_id":"装备技能ID","target_id":"合法目标ID"})。
+  补给后技能可增加supply:{"slot":槽位,"target_id":"当前英雄"}，一次指令最多一个补给。
+  对自身技能也显式传该英雄ID。水晶药剂ID为spice，具有刷新技能次数的效果。
+- 站位不满足战术时，查看move.valid_to_ranks，使用dd_move({"turn_token":"当前token","actor_id":"当前英雄","to_rank":目标站位})。
+  站位1最前。移动消耗行动；不要假设位置错误就能免费调整。
+- 若返回continues_turn=true、turn_consumed=false，同一英雄仍能行动，必须使用返回的新token继续，不能复用旧token。
+- confirmed表示操作完成，不保证命中。用新状态和最近6步日志评估实际效果；未知hit/critical为null，不可编造。
+- rejected且dispatched=false：没有派发，阅读原因，重新取状态后可规划合法替代指令。
+- unconfirmed/interrupted且dispatched=true：禁止重复输入。只读dd_get_state/dd_get_log核对，若不能证明结果则停下报告。
+  不重启MCP、不清空token、不盲点以绕过保护。若supply_used已确认，不能重复消费该补给。
+- 阶段变化时重新读状态，不根据Boss血量阈值假设已进入选人，不自行手算点击坐标。
+- 持续循环直到工具确认战斗结束；输出幸存者、牺牲者与关键日志。游戏失去前台/用户要求停止/无法确认状态时暂停。
+
+保持MCP会话连续，工具串行调用，禁止同时运行另一个控制器。
+避免每个行动都询问用户；持续到任务完成，失败或出现确实需要用户处理的阻碍。
+

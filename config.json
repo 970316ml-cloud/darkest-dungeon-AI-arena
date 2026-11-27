@@ -1,0 +1,47 @@
+{
+  "game_root": "..",
+  "save_dir": "D:/Program Files/Steam/userdata/465847414/262060/remote/profile_5",
+  "backend": "win64-save-memory",
+  "content_roots": [],
+  "poll_ms": 150,
+  "monitor_ms": 150,
+  "dispatch_guard_dir": "state/dispatch",
+  "memory": null,
+  "input": {
+    "execution_backend": "sdl_bridge",
+    "bridge_verified": true,
+    "bridge_auto_attach": true,
+    "skill_selection_backend": "game_command",
+    "game_skill_selection_verified": true,
+    "target_selection_backend": "game_command",
+    "game_target_confirmation_verified": true,
+    "bridge_calibration": {
+      "abi": 9,
+      "dll_sha256": "afc8d3e4e746bb289a22e4fb02e0513361831a071dd32dc65ce4f33953907bdc"
+    },
+    "exe_sha256": "f9d914ca1d7d9ad3ff4f151a46e4853e532ce1f5f109f700b0c1381a3f7e0d12",
+    "width": 2560,
+    "height": 1440,
+    "click_delay_ms": 180,
+    "skill_points": [[0.29, 0.732], [0.331, 0.732], [0.37, 0.732], [0.41, 0.732]],
+    "verify_selected_skill": true,
+    "verify_action_evidence": true,
+    "sacrifice_points": {"4": [[0.429, 0.47], [0.367, 0.47], [0.306, 0.47], [0.245, 0.47]], "3": [[0.429, 0.47], [0.367, 0.47], [0.306, 0.47]]},
+    "verify_target_phase": true,
+    "selection_mode": "keyboard_verified",
+    "skill_keys": ["1", "2", "3", "4"],
+    "move_key": "5",
+    "move_point": [0.448, 0.732],
+    "selection_click_fallback": false,
+    "ally_points": [[0.398, 0.47], [0.313, 0.47], [0.227, 0.47], [0.137, 0.47]],
+    "enemy_points": [[0.59, 0.47], [0.668, 0.47], [0.742, 0.47], [0.82, 0.47]],
+    "supply_mode": "right_click",
+    "inventory_open_point": [0.86, 0.93],
+    "inventory": {
+      "0": [0.53, 0.76], "1": [0.573, 0.76], "2": [0.615, 0.76], "3": [0.657, 0.76],
+      "4": [0.699, 0.76], "5": [0.741, 0.76], "6": [0.783, 0.76], "7": [0.825, 0.76],
+      "8": [0.53, 0.9], "9": [0.573, 0.9], "10": [0.615, 0.9], "11": [0.657, 0.9],
+      "12": [0.699, 0.9], "13": [0.741, 0.9], "14": [0.783, 0.9], "15": [0.825, 0.9]
+    }
+  }
+}

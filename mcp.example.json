@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "darkest-dungeon": {
+      "command": "C:/Program Files/nodejs/node.exe",
+      "args": [
+        "D:/Program Files/Steam/steamapps/common/DarkestDungeon/dd-mcp/src/server.mjs"
+      ],
+      "env": {
+        "DD_MCP_CONFIG": "D:/Program Files/Steam/steamapps/common/DarkestDungeon/dd-mcp/config.json",
+        "DD_NATIVE_EXE": "D:/Program Files/Steam/steamapps/common/DarkestDungeon/dd-mcp/native/bin-v11/DDNative.dll",
+        "DD_NATIVE_HOST": "C:/Program Files/dotnet/dotnet.exe"
+      }
+    }
+  }
+}

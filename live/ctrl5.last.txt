@@ -1,0 +1,24 @@
+R3 44 skill=wicked_slice tgt=152 -> confirmed
+R3 52 skill=judgement tgt=152 -> confirmed
+wait R3 act=null
+wait R3 act=null
+wait R3 act=null
+wait R3 act=null
+wait R3 act=null
+wait R3 act=null
+wait R4 act=46
+R4 46 skill=dirk_stab tgt=155 -> confirmed
+R4 44 skill=wicked_slice tgt=155 -> confirmed
+R4 43 skill=wicked_hack tgt=155 -> confirmed
+R4 52 skill=judgement tgt=152 -> confirmed
+wait R4 act=null
+wait R4 act=null
+wait R4 act=null
+wait R4 act=null
+wait R4 act=null
+wait R4 act=null
+wait R4 act=null
+wait R5 act=44
+wait R5 act=44
+R5 44 skill=wicked_slice tgt=152 -> confirmed
+R5 46 skill=dirk_stab tgt=154 -> confirmed

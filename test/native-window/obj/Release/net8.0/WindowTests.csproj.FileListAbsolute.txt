@@ -1,0 +1,14 @@
+D:\Program Files\Steam\steamapps\common\DarkestDungeon\dd-mcp\test\native-window\bin\Release\net8.0\WindowTests.exe
+D:\Program Files\Steam\steamapps\common\DarkestDungeon\dd-mcp\test\native-window\bin\Release\net8.0\WindowTests.deps.json
+D:\Program Files\Steam\steamapps\common\DarkestDungeon\dd-mcp\test\native-window\bin\Release\net8.0\WindowTests.runtimeconfig.json
+D:\Program Files\Steam\steamapps\common\DarkestDungeon\dd-mcp\test\native-window\bin\Release\net8.0\WindowTests.dll
+D:\Program Files\Steam\steamapps\common\DarkestDungeon\dd-mcp\test\native-window\bin\Release\net8.0\WindowTests.pdb
+D:\Program Files\Steam\steamapps\common\DarkestDungeon\dd-mcp\test\native-window\obj\Release\net8.0\WindowTests.GeneratedMSBuildEditorConfig.editorconfig
+D:\Program Files\Steam\steamapps\common\DarkestDungeon\dd-mcp\test\native-window\obj\Release\net8.0\WindowTests.AssemblyInfoInputs.cache
+D:\Program Files\Steam\steamapps\common\DarkestDungeon\dd-mcp\test\native-window\obj\Release\net8.0\WindowTests.AssemblyInfo.cs
+D:\Program Files\Steam\steamapps\common\DarkestDungeon\dd-mcp\test\native-window\obj\Release\net8.0\WindowTests.csproj.CoreCompileInputs.cache
+D:\Program Files\Steam\steamapps\common\DarkestDungeon\dd-mcp\test\native-window\obj\Release\net8.0\WindowTests.dll
+D:\Program Files\Steam\steamapps\common\DarkestDungeon\dd-mcp\test\native-window\obj\Release\net8.0\refint\WindowTests.dll
+D:\Program Files\Steam\steamapps\common\DarkestDungeon\dd-mcp\test\native-window\obj\Release\net8.0\WindowTests.pdb
+D:\Program Files\Steam\steamapps\common\DarkestDungeon\dd-mcp\test\native-window\obj\Release\net8.0\WindowTests.genruntimeconfig.cache
+D:\Program Files\Steam\steamapps\common\DarkestDungeon\dd-mcp\test\native-window\obj\Release\net8.0\ref\WindowTests.dll

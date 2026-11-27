@@ -1,0 +1,6 @@
+native/obj/
+research/
+state/
+node_modules/
+vendor/
+native/bridge-bin/load-pending-*.json

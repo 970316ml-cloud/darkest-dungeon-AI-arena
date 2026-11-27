@@ -1,0 +1,4216 @@
+{
+  "source": "https://darkestdungeon.wiki.gg/wiki/Heroes_(Darkest_Dungeon)",
+  "rules": {
+    "hero_count": 19,
+    "excluded": [
+      "Musketeer"
+    ],
+    "resolve_level": 6,
+    "weapon_rank": 5,
+    "armor_rank": 5,
+    "combat_skill_rank": 5,
+    "ordinary_resistance_rule": "Base Resistance + 60 percentage points"
+  },
+  "attribute_glossary": "## Attribute glossary (for AI decision-making)\n\n### Hero attributes\n- **MAX HP**: Maximum hit points. Damage reduces current HP; reaching 0 HP triggers Death's Door rather than immediate ordinary death.\n- **DODGE**: Flat dodge rating used in the game's hit-resolution calculation. It is not a percentage.\n- **SPD**: Speed. It contributes to initiative/action order at the start of a round; ties and action order can also involve the game's random resolution.\n- **CRIT**: Critical-hit chance shown as a percentage. A critical hit increases damage and can trigger the hero's critical buff.\n- **DMG**: Weapon damage range at the specified weapon rank. Actual damage is modified by skill damage modifiers, buffs, debuffs, protection, resist/other combat rules and random rolls.\n- **Crit Bonus Buff**: The hero-specific bonus applied by that hero's critical-hit buff. It is not the hero's base CRIT chance.\n- **Movement**: Number of ranks the hero can move forward or backward when a movement effect is applied. This is a capability descriptor, not a movement skill's target range.\n\n### Resistance attributes\n- **Stun Resist**: Chance to resist Stun.\n- **Blight Resist**: Chance to resist Blight application.\n- **Bleed Resist**: Chance to resist Bleed application.\n- **Debuff Resist**: Chance to resist stat debuffs.\n- **Move Resist**: Chance to resist forced movement (Pull/Push).\n- **Disease Resist**: Chance to resist Disease.\n- **Trap Resist**: Chance to resist traps.\n- **Deathblow Resist**: Chance to resist a Deathblow when the hero is at Death's Door. This is shown separately because the level-scaling comparison table does not list it with the seven ordinary resistances.\n\n**Resistance scaling rule supplied by the user:** ordinary resistance values are Base Resistance + 60 percentage points for Resolve Level 6. For example, 30% base becomes 90%, not 48%. The Heroes comparison table already shows the scaled values for heroes included in that table. Duelist and Runaway are calculated from their page's Base Resistances using the same +60 percentage-point rule. Deathblow Resist is retained at its listed base value.\n\n### Combat skill fields\n- **Usable Ranks**: Positions (1–4, front to back) from which the acting hero can use the skill.\n- **Target Ranks**: Enemy positions (1–4, front to back) that the skill can target.\n- **ACC**: Skill's listed base Accuracy at Rank 5. It is not a guaranteed hit chance; target DODGE, buffs, debuffs and other modifiers affect the final result.\n- **DMG Modifier**: Percentage modifier applied to the hero's weapon damage for this skill. `-100%` means the skill has no direct weapon damage unless its effect text specifies another damage source.\n- **CRIT Modifier**: Skill-specific modifier to critical chance, in percentage points as listed by the game.\n- **Effects**: Wiki's Rank 5 effect text, including status application, chance, duration, movement, self-effects and conditional bonuses where shown.\n- **Rank 5**: Highest combat-skill upgrade rank. Hero Resolve Level 6 does not mean combat skills are Rank 6.\n\n### Trinket fields\n- **Rarity**: In-game rarity tier as named by the Wiki.\n- **Class Restriction**: `Any` means generic/equippable by any eligible hero; a named class means hero-specific.\n- **Effect**: Wiki's listed effect text. Conditional clauses and drawbacks are retained; AI should evaluate both benefits and costs.\n\n### Position notation\n- **Rank 1** is the front position; **Rank 4** is the rear position.\n- **Usable Ranks** are the acting hero's allowed positions, shown by yellow dots in the Wiki skill table.\n- **Target Ranks** are the positions the skill can select. Red dots indicate enemy ranks; yellow dots in the target column indicate allied ranks.\n- **Target Side** is `Enemy`, `Ally`, or `Self`. A self-targeting skill has no target rank list and is marked `Self`.\n- Empty target lists must not be interpreted as \"all ranks\": check `Target Side`.\n",
+  "heroes": [
+    {
+      "hero": "Abomination",
+      "resolve_level": 6,
+      "weapon_rank": 5,
+      "armor_rank": 5,
+      "stats": {
+        "max_hp": "46",
+        "dodge": "27.5",
+        "speed": "9",
+        "critical": "6",
+        "damage": "11-20",
+        "crit_bonus_buff": "+20% DMG",
+        "resistances": {
+          "Stun": "100%",
+          "Blight": "120%",
+          "Bleed": "90%",
+          "Debuff": "80%",
+          "Move": "100%",
+          "Disease": "20%",
+          "Trap": "70%"
+        },
+        "deathblow_resist": "67%",
+        "movement": "1 forwards, 2 backwards."
+      },
+      "skills": [
+        {
+          "name": "Transform",
+          "rank": 5,
+          "stance_or_form": "Human Form",
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [],
+          "target_side": "Self",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "Change to mode: Beast",
+            "+5 SPD (4 rds)",
+            "+30% Blight Resist (4 rds)",
+            "+25% DMG (3 rds)",
+            "Heal 10 HP"
+          ],
+          "self_effects": [
+            "Change to mode: Beast",
+            "+1 SPD (4 rds)",
+            "+20% Blight Resist (4 rds)",
+            "+10% DMG (3 rds)",
+            "Heal 5 HP"
+          ],
+          "variants": [
+            {
+              "stance_or_form": "Beast Form",
+              "range_type": null,
+              "usable_ranks": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "target_ranks": [],
+              "target_side": "Self",
+              "accuracy": null,
+              "damage_modifier": null,
+              "critical_modifier": null,
+              "effects": [
+                "Change to mode: Human"
+              ],
+              "self_effects": [
+                "Change to mode: Human",
+                "-4 SPD (4 rds)"
+              ],
+              "effects_raw": "Change to mode: Human",
+              "self_effects_raw": "Change to mode: Human | -4 SPD (4 rds)"
+            }
+          ],
+          "effects_raw": "Change to mode: Beast | +5 SPD (4 rds) | +30% Blight Resist (4 rds) | +25% DMG (3 rds) | Heal 10 HP",
+          "self_effects_raw": "Change to mode: Beast | +1 SPD (4 rds) | +20% Blight Resist (4 rds) | +10% DMG (3 rds) | Heal 5 HP"
+        },
+        {
+          "name": "Manacles",
+          "rank": 5,
+          "stance_or_form": "Human Form",
+          "range_type": "Ranged",
+          "usable_ranks": [
+            2,
+            3
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-60%",
+          "critical_modifier": "5%",
+          "effects": [
+            "Stun (130% base)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Stun (130% base)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Beast's Bile",
+          "rank": 5,
+          "stance_or_form": "Human Form",
+          "range_type": "Ranged",
+          "usable_ranks": [
+            2,
+            3
+          ],
+          "target_ranks": [
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-90%",
+          "critical_modifier": "6%",
+          "effects": [
+            "Blight (140% base) 5 pts/rd for 3 rds",
+            "-33% Blight Resist (140% base, 3 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Blight (140% base) 5 pts/rd for 3 rds | -33% Blight Resist (140% base, 3 rds)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Absolution",
+          "rank": 5,
+          "stance_or_form": "Human Form",
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [],
+          "target_side": "Self",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "Stress -10"
+          ],
+          "self_effects": [
+            "Stress -7"
+          ],
+          "effects_raw": "Stress -10",
+          "self_effects_raw": "Stress -7"
+        },
+        {
+          "name": "Rake",
+          "rank": 5,
+          "stance_or_form": "Beast Form",
+          "range_type": "Melee",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "-50%",
+          "critical_modifier": "1%",
+          "effects": [],
+          "self_effects": [
+            "Rake:",
+            "+25% DMG (4 rds)"
+          ],
+          "effects_raw": "",
+          "self_effects_raw": "Rake: | +25% DMG (4 rds)"
+        },
+        {
+          "name": "Rage",
+          "rank": 5,
+          "stance_or_form": "Beast Form",
+          "range_type": "Melee",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "+0%",
+          "critical_modifier": "11.5%",
+          "effects": [],
+          "self_effects": [],
+          "effects_raw": "",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Slam",
+          "rank": 5,
+          "stance_or_form": "Beast Form",
+          "range_type": "Melee",
+          "usable_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "100",
+          "damage_modifier": "-25%",
+          "critical_modifier": "5%",
+          "effects": [
+            "Knockback 2 (140% base)",
+            "-20 DODGE (140% base, 4 rds)",
+            "-6 SPD (140% base, 4 rds)"
+          ],
+          "self_effects": [
+            "Forward 1"
+          ],
+          "effects_raw": "Knockback 2 (140% base) | -20 DODGE (140% base, 4 rds) | -6 SPD (140% base, 4 rds)",
+          "self_effects_raw": "Forward 1"
+        }
+      ]
+    },
+    {
+      "hero": "Antiquarian",
+      "resolve_level": 6,
+      "weapon_rank": 5,
+      "armor_rank": 5,
+      "stats": {
+        "max_hp": "29",
+        "dodge": "30",
+        "speed": "7",
+        "critical": "5",
+        "damage": "5-9",
+        "crit_bonus_buff": "+10 DODGE",
+        "resistances": {
+          "Stun": "80%",
+          "Blight": "80%",
+          "Bleed": "80%",
+          "Debuff": "80%",
+          "Move": "80%",
+          "Disease": "20%",
+          "Trap": "70%"
+        },
+        "deathblow_resist": "67%",
+        "movement": "2 forwards, 2 backwards."
+      },
+      "skills": [
+        {
+          "name": "Nervous Stab",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "+0%",
+          "critical_modifier": "7%",
+          "effects": [],
+          "self_effects": [],
+          "effects_raw": "",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Festering Vapours",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-75%",
+          "critical_modifier": "4%",
+          "effects": [
+            "Blight (140% base) 4 pt/rd for 3 rds",
+            "-36% Blight Resist (140% base, 3 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Blight (140% base) 4 pt/rd for 3 rds | -36% Blight Resist (140% base, 3 rds)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Get Down!",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [],
+          "target_side": "Self",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "Back 2 +15% Blight Skill Chance",
+            "+25 DODGE",
+            "+5 SPD (4 rds)"
+          ],
+          "self_effects": [
+            "Back 2 +10% Blight Skill Chance",
+            "+15 DODGE",
+            "+1 SPD (4 rds)"
+          ],
+          "effects_raw": "Back 2 +15% Blight Skill Chance | +25 DODGE | +5 SPD (4 rds)",
+          "self_effects_raw": "Back 2 +10% Blight Skill Chance | +15 DODGE | +1 SPD (4 rds)"
+        },
+        {
+          "name": "Flashpowder",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-100%",
+          "critical_modifier": null,
+          "effects": [
+            "-15 ACC (140% base, 2 rds)",
+            "Bypass/Remove Stealth"
+          ],
+          "self_effects": [],
+          "effects_raw": "-15 ACC (140% base, 2 rds) | Bypass/Remove Stealth",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Fortifying Vapours",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "+15% Bleed Resist",
+            "+15% Blight Resist (3 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "+15% Bleed Resist | +15% Blight Resist (3 rds)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Invigorating Vapours",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "+10 DODGE (3 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "+10 DODGE (3 rds)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Protect Me",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "+8 DODGE (4 rds)",
+            "+20% PROT (4 rds)",
+            "Mark Target (3 rds)",
+            "Force Guard by Ally (2 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "+8 DODGE (4 rds) | +20% PROT (4 rds) | Mark Target (3 rds) | Force Guard by Ally (2 rds)",
+          "self_effects_raw": ""
+        }
+      ]
+    },
+    {
+      "hero": "Arbalest",
+      "resolve_level": 6,
+      "weapon_rank": 5,
+      "armor_rank": 5,
+      "stats": {
+        "max_hp": "47",
+        "dodge": "20",
+        "speed": "5",
+        "critical": "10",
+        "damage": "7-14",
+        "crit_bonus_buff": "+33% DMG vs Marked",
+        "resistances": {
+          "Stun": "100%",
+          "Blight": "90%",
+          "Bleed": "90%",
+          "Debuff": "90%",
+          "Move": "100%",
+          "Disease": "30%",
+          "Trap": "70%"
+        },
+        "deathblow_resist": "67%",
+        "movement": "0 forwards, 2 backwards."
+      },
+      "skills": [
+        {
+          "name": "Sniper Shot",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2
+          ],
+          "target_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "+0%",
+          "critical_modifier": "9%",
+          "effects": [
+            "+100% DMG vs Marked",
+            "+13% CRIT vs Marked"
+          ],
+          "self_effects": [],
+          "effects_raw": "+100% DMG vs Marked | +13% CRIT vs Marked",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Suppressing Fire",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2
+          ],
+          "target_ranks": [
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-80%",
+          "critical_modifier": "-6%",
+          "effects": [
+            "-20 ACC (140% base)",
+            "-19% CRIT (140% base) (2 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "-20 ACC (140% base) | -19% CRIT (140% base) (2 rds)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Sniper's Mark",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2
+          ],
+          "target_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "120",
+          "damage_modifier": "-100%",
+          "critical_modifier": null,
+          "effects": [
+            "Mark Target (3 rds)",
+            "-30 DODGE (140% base, 2 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Mark Target (3 rds) | -30 DODGE (140% base, 2 rds)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Bola",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-50%",
+          "critical_modifier": "6%",
+          "effects": [
+            "Knockback 1 (105% base)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Knockback 1 (105% base)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Blindfire",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "95",
+          "damage_modifier": "-10%",
+          "critical_modifier": "4%",
+          "effects": [
+            "Random Target"
+          ],
+          "self_effects": [
+            "+5 SPD (4 rds)"
+          ],
+          "effects_raw": "Random Target",
+          "self_effects_raw": "+5 SPD (4 rds)"
+        },
+        {
+          "name": "Battlefield Bandage",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "+38% Healing Received (3 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "+38% Healing Received (3 rds)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Rallying Flare",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-100%",
+          "critical_modifier": null,
+          "effects": [
+            "Bypass/Remove Stealth",
+            "Torch +7",
+            "Other Heroes:",
+            "Clear Stun",
+            "Clear Marked Target",
+            "Stress -3 (67% chance)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Bypass/Remove Stealth | Torch +7 | Other Heroes: | Clear Stun | Clear Marked Target | Stress -3 (67% chance)",
+          "self_effects_raw": ""
+        }
+      ]
+    },
+    {
+      "hero": "Bounty Hunter",
+      "resolve_level": 6,
+      "weapon_rank": 5,
+      "armor_rank": 5,
+      "stats": {
+        "max_hp": "45",
+        "dodge": "25",
+        "speed": "7",
+        "critical": "8",
+        "damage": "8-16",
+        "crit_bonus_buff": "+33% DMG vs Marked",
+        "resistances": {
+          "Stun": "100%",
+          "Blight": "90%",
+          "Bleed": "90%",
+          "Debuff": "90%",
+          "Move": "100%",
+          "Disease": "20%",
+          "Trap": "100%"
+        },
+        "deathblow_resist": "67%",
+        "movement": "2 forwards, 2 backwards."
+      },
+      "skills": [
+        {
+          "name": "Collect Bounty",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "+0%",
+          "critical_modifier": "11%",
+          "effects": [
+            "+90% DMG vs Marked",
+            "+35% DMG vs Human"
+          ],
+          "self_effects": [],
+          "effects_raw": "+90% DMG vs Marked | +35% DMG vs Human",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Mark for Death",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "120",
+          "damage_modifier": "-100%",
+          "critical_modifier": null,
+          "effects": [
+            "Mark Target (3 rds)",
+            "-20% PROT (140% base, 3 rds)"
+          ],
+          "self_effects": [
+            "+5 SPD (2 rds)"
+          ],
+          "effects_raw": "Mark Target (3 rds) | -20% PROT (140% base, 3 rds)",
+          "self_effects_raw": "+5 SPD (2 rds)"
+        },
+        {
+          "name": "Come Hither",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "-80%",
+          "critical_modifier": "4%",
+          "effects": [
+            "Mark Target (2 rds)",
+            "Pull 2 (140% base)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Mark Target (2 rds) | Pull 2 (140% base)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Uppercut",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "-67%",
+          "critical_modifier": "4%",
+          "effects": [
+            "Knockback 2 (140% base)",
+            "Stun (140% base)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Knockback 2 (140% base) | Stun (140% base)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Flashbang",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-100%",
+          "critical_modifier": null,
+          "effects": [
+            "Stun (150% base) Shuffle Single (140% base)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Stun (150% base) Shuffle Single (140% base)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Finish Him",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "+0%",
+          "critical_modifier": "9%",
+          "effects": [
+            "+60% DMG vs Stunned"
+          ],
+          "self_effects": [],
+          "effects_raw": "+60% DMG vs Stunned",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Caltrops",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_ranks": [
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "-95%",
+          "critical_modifier": "9%",
+          "effects": [
+            "Bleed (140% base) 4 pts/rd for 3 rds",
+            "+20% DMG Taken (140% base)",
+            "-8 SPD (140% base) (3 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Bleed (140% base) 4 pts/rd for 3 rds | +20% DMG Taken (140% base) | -8 SPD (140% base) (3 rds)",
+          "self_effects_raw": ""
+        }
+      ]
+    },
+    {
+      "hero": "Crusader",
+      "resolve_level": 6,
+      "weapon_rank": 5,
+      "armor_rank": 5,
+      "stats": {
+        "max_hp": "61",
+        "dodge": "25",
+        "speed": "3",
+        "critical": "7",
+        "damage": "10-19",
+        "crit_bonus_buff": "+15% PROT",
+        "resistances": {
+          "Stun": "100%",
+          "Blight": "90%",
+          "Bleed": "90%",
+          "Debuff": "90%",
+          "Move": "100%",
+          "Disease": "30%",
+          "Trap": "70%"
+        },
+        "deathblow_resist": "67%",
+        "movement": "1 forwards, 1 backwards."
+      },
+      "skills": [
+        {
+          "name": "Smite",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "+0%",
+          "critical_modifier": "4%",
+          "effects": [
+            "+35% DMG vs Unholy"
+          ],
+          "self_effects": [],
+          "effects_raw": "+35% DMG vs Unholy",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Zealous Accusation",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "-40%",
+          "critical_modifier": "0%",
+          "effects": [],
+          "self_effects": [],
+          "effects_raw": "",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Stunning Blow",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "-50%",
+          "critical_modifier": "4%",
+          "effects": [
+            "Stun (140% base)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Stun (140% base)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Bulwark of Faith",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [],
+          "target_side": "Self",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "+30% PROT (1 Battle)",
+            "Mark Self (1 Battle)"
+          ],
+          "self_effects": [
+            "+20% PROT (1 Battle)",
+            "Mark Self (1 Battle)"
+          ],
+          "effects_raw": "+30% PROT (1 Battle) | Mark Self (1 Battle)",
+          "self_effects_raw": "+20% PROT (1 Battle) | Mark Self (1 Battle)"
+        },
+        {
+          "name": "Battle Heal",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "5-6"
+          ],
+          "self_effects": [],
+          "effects_raw": "5-6",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Holy Lance",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            1,
+            2
+          ],
+          "target_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "+0%",
+          "critical_modifier": "10.5%",
+          "effects": [
+            "+35% DMG vs Unholy"
+          ],
+          "self_effects": [
+            "Forward 1"
+          ],
+          "effects_raw": "+35% DMG vs Unholy",
+          "self_effects_raw": "Forward 1"
+        },
+        {
+          "name": "Inspiring Cry",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "Stress -8",
+            "Torch +10"
+          ],
+          "self_effects": [],
+          "effects_raw": "Stress -8 | Torch +10",
+          "self_effects_raw": ""
+        }
+      ]
+    },
+    {
+      "hero": "Duelist",
+      "resolve_level": 6,
+      "weapon_rank": 5,
+      "armor_rank": 5,
+      "stats": {
+        "max_hp": "37",
+        "dodge": "25",
+        "speed": "8",
+        "critical": "9%",
+        "damage": "8-13",
+        "crit_bonus_buff": "",
+        "resistances": {
+          "Stun": "90%",
+          "Blight": "90%",
+          "Bleed": "90%",
+          "Debuff": "100%",
+          "Move": "90%",
+          "Disease": "90%"
+        },
+        "deathblow_resist": "67%",
+        "movement": "3 forwards, 3 backwards."
+      },
+      "skills": [
+        {
+          "name": "Anticipation",
+          "rank": 5,
+          "stance_or_form": "Defensive Stance",
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [],
+          "target_side": "Self",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "Activates Riposte (2 rds)",
+            "Change to mode: Aggressive",
+            "+5% CRT while Riposte active (4 rds)"
+          ],
+          "self_effects": [
+            "Activates Riposte (2 rds)",
+            "Change to mode: Aggressive",
+            "+3% CRT while Riposte active (4 rds)"
+          ],
+          "variants": [
+            {
+              "stance_or_form": "Aggressive Stance",
+              "range_type": null,
+              "usable_ranks": [
+                1,
+                2,
+                3,
+                4
+              ],
+              "target_ranks": [],
+              "target_side": "Self",
+              "accuracy": null,
+              "damage_modifier": null,
+              "critical_modifier": null,
+              "effects": [
+                "Activates Riposte (2 rds)",
+                "Change to mode: Defensive",
+                "+5 DODGE while Riposte active (4 rds)"
+              ],
+              "self_effects": [
+                "Activates Riposte (2 rds)",
+                "Change to mode: Defensive",
+                "+3 DODGE while Riposte active (4 rds)"
+              ],
+              "effects_raw": "Activates Riposte (2 rds) | Change to mode: Defensive | +5 DODGE while Riposte active (4 rds)",
+              "self_effects_raw": "Activates Riposte (2 rds) | Change to mode: Defensive | +3 DODGE while Riposte active (4 rds)"
+            }
+          ],
+          "effects_raw": "Activates Riposte (2 rds) | Change to mode: Aggressive | +5% CRT while Riposte active (4 rds)",
+          "self_effects_raw": "Activates Riposte (2 rds) | Change to mode: Aggressive | +3% CRT while Riposte active (4 rds)"
+        },
+        {
+          "name": "Touché",
+          "rank": 5,
+          "stance_or_form": "Defensive Stance",
+          "range_type": "Melee",
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "+0%",
+          "critical_modifier": "5%",
+          "effects": [],
+          "self_effects": [
+            "Back 1",
+            "+50 DODGE until next Dodge (4 rds)"
+          ],
+          "effects_raw": "",
+          "self_effects_raw": "Back 1 | +50 DODGE until next Dodge (4 rds)"
+        },
+        {
+          "name": "Feint",
+          "rank": 5,
+          "stance_or_form": "Defensive Stance",
+          "range_type": "Melee",
+          "usable_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-50%",
+          "critical_modifier": "12%",
+          "effects": [
+            "-10 ACC vs Marked (150% Base)",
+            "-30% PROT (150% Base)"
+          ],
+          "self_effects": [
+            "Mark Self (2 rds) Riposte :",
+            "+35% DMG (4 rds)"
+          ],
+          "effects_raw": "-10 ACC vs Marked (150% Base) | -30% PROT (150% Base)",
+          "self_effects_raw": "Mark Self (2 rds) Riposte : | +35% DMG (4 rds)"
+        },
+        {
+          "name": "Disengage",
+          "rank": 5,
+          "stance_or_form": "Defensive Stance",
+          "range_type": "Melee",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-50%",
+          "critical_modifier": "3%",
+          "effects": [],
+          "self_effects": [
+            "Back 3",
+            "+8 SPD (4 rds)",
+            "+10 ACC (4 rds)",
+            "Attacks usable in any position / Attacks can target any position (2 rds)",
+            "+40 DODGE if in Position 4 (3 rds)"
+          ],
+          "effects_raw": "",
+          "self_effects_raw": "Back 3 | +8 SPD (4 rds) | +10 ACC (4 rds) | Attacks usable in any position / Attacks can target any position (2 rds) | +40 DODGE if in Position 4 (3 rds)"
+        },
+        {
+          "name": "Flèche",
+          "rank": 5,
+          "stance_or_form": "Aggressive Stance",
+          "range_type": "Melee",
+          "usable_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "+25%",
+          "critical_modifier": "13%",
+          "effects": [],
+          "self_effects": [
+            "Forward 2",
+            "Mark Self (2 rds)"
+          ],
+          "effects_raw": "",
+          "self_effects_raw": "Forward 2 | Mark Self (2 rds)"
+        },
+        {
+          "name": "Coup de Grâce",
+          "rank": 5,
+          "stance_or_form": "Aggressive Stance",
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-60%",
+          "critical_modifier": "11%",
+          "effects": [
+            "Armor Piercing",
+            "+100% CRT vs Stunned"
+          ],
+          "self_effects": [
+            "On Kill: +1 Actions"
+          ],
+          "effects_raw": "Armor Piercing | +100% CRT vs Stunned",
+          "self_effects_raw": "On Kill: +1 Actions"
+        },
+        {
+          "name": "The Boot",
+          "rank": 5,
+          "stance_or_form": "Aggressive Stance",
+          "range_type": "Melee",
+          "usable_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-40%",
+          "critical_modifier": "5%",
+          "effects": [
+            "Stun (140% base)",
+            "Knockback 1 (150% base)"
+          ],
+          "self_effects": [
+            "Forward 1"
+          ],
+          "effects_raw": "Stun (140% base) | Knockback 1 (150% base)",
+          "self_effects_raw": "Forward 1"
+        }
+      ]
+    },
+    {
+      "hero": "Flagellant",
+      "resolve_level": 6,
+      "weapon_rank": 5,
+      "armor_rank": 5,
+      "stats": {
+        "max_hp": "38",
+        "dodge": "20",
+        "speed": "9",
+        "critical": "6",
+        "damage": "5-11",
+        "crit_bonus_buff": "+20% Bleed Skill Chance",
+        "resistances": {
+          "Stun": "110%",
+          "Blight": "90%",
+          "Bleed": "125%",
+          "Debuff": "90%",
+          "Move": "110%",
+          "Disease": "40%",
+          "Trap": "60%"
+        },
+        "deathblow_resist": "73%",
+        "movement": "3 forwards, 1 backwards."
+      },
+      "skills": [
+        {
+          "name": "Punish",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "100%",
+          "critical_modifier": "9%",
+          "effects": [
+            "Bleed (140% base) 6 pts/rd for 3 rds",
+            "-33% Bleed Resist (140% base, 3 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Bleed (140% base) 6 pts/rd for 3 rds | -33% Bleed Resist (140% base, 3 rds)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Rain of Sorrows",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-67%",
+          "critical_modifier": "6%",
+          "effects": [
+            "Bleed (140% base) 5 pts/rd for 3 rds",
+            "-33% Bleed Resist (140% base, 3 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Bleed (140% base) 5 pts/rd for 3 rds | -33% Bleed Resist (140% base, 3 rds)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Exsanguinate",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "100%",
+          "critical_modifier": "7%",
+          "effects": [
+            "Bleed (140% base) 9 pts/rd for 3 rds"
+          ],
+          "self_effects": [
+            "Heal 50% max HP -25% Healing Skills -25% Healing Received",
+            "-3 SPD (3 rds)"
+          ],
+          "effects_raw": "Bleed (140% base) 9 pts/rd for 3 rds",
+          "self_effects_raw": "Heal 50% max HP -25% Healing Skills -25% Healing Received | -3 SPD (3 rds)"
+        },
+        {
+          "name": "Reclaim",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "Bleed (160% base) 5 pts/rd for 3 rds"
+          ],
+          "self_effects": [
+            "Bleed (120% base) 3 pts/rd for 3 rds"
+          ],
+          "effects_raw": "Bleed (160% base) 5 pts/rd for 3 rds",
+          "self_effects_raw": "Bleed (120% base) 3 pts/rd for 3 rds"
+        },
+        {
+          "name": "Redeem",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "Heal 50% max HP -25% Healing Skills -25% Healing Received",
+            "-3 SPD (3 rds)"
+          ],
+          "self_effects": [
+            "Heal 35% max HP -25% Healing Skills -25% Healing Received",
+            "-3 SPD (3 rds)"
+          ],
+          "effects_raw": "Heal 50% max HP -25% Healing Skills -25% Healing Received | -3 SPD (3 rds)",
+          "self_effects_raw": "Heal 35% max HP -25% Healing Skills -25% Healing Received | -3 SPD (3 rds)"
+        },
+        {
+          "name": "Endure",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "+6",
+            "Stress",
+            "+3 SPD (4 rds)"
+          ],
+          "self_effects": [
+            "+10",
+            "Stress",
+            "+1 SPD (4 rds)"
+          ],
+          "effects_raw": "+6 | Stress | +3 SPD (4 rds)",
+          "self_effects_raw": "+10 | Stress | +1 SPD (4 rds)"
+        },
+        {
+          "name": "Suffer",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "Mark Self (2 rds)",
+            "Receive Blight / Bleed",
+            "-40% Stress (4 rds) +10% Death Blow Resist (4 rds)"
+          ],
+          "self_effects": [
+            "Mark Self (2 rds)",
+            "Receive Blight / Bleed",
+            "-20% Stress (4 rds) +6% Death Blow Resist (4 rds)"
+          ],
+          "effects_raw": "Mark Self (2 rds) | Receive Blight / Bleed | -40% Stress (4 rds) +10% Death Blow Resist (4 rds)",
+          "self_effects_raw": "Mark Self (2 rds) | Receive Blight / Bleed | -20% Stress (4 rds) +6% Death Blow Resist (4 rds)"
+        }
+      ]
+    },
+    {
+      "hero": "Grave Robber",
+      "resolve_level": 6,
+      "weapon_rank": 5,
+      "armor_rank": 5,
+      "stats": {
+        "max_hp": "36",
+        "dodge": "30",
+        "speed": "10",
+        "critical": "10",
+        "damage": "7-14",
+        "crit_bonus_buff": "+10 DODGE",
+        "resistances": {
+          "Stun": "80%",
+          "Blight": "110%",
+          "Bleed": "90%",
+          "Debuff": "90%",
+          "Move": "80%",
+          "Disease": "30%",
+          "Trap": "110%"
+        },
+        "deathblow_resist": "67%",
+        "movement": "2 forwards, 2 backwards."
+      },
+      "skills": [
+        {
+          "name": "Pick to the Face",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "-15%",
+          "critical_modifier": "5%",
+          "effects": [
+            "Armor Piercing"
+          ],
+          "self_effects": [],
+          "effects_raw": "Armor Piercing",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Lunge",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            1,
+            2
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "+40%",
+          "critical_modifier": "12%",
+          "effects": [
+            "+33% DMG vs Blighted"
+          ],
+          "self_effects": [
+            "Forward 2"
+          ],
+          "effects_raw": "+33% DMG vs Blighted",
+          "self_effects_raw": "Forward 2"
+        },
+        {
+          "name": "Flashing Daggers",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_ranks": [
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "-33%",
+          "critical_modifier": "-1%",
+          "effects": [
+            "-33% Bleed Resist (140% base, 3 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "-33% Bleed Resist (140% base, 3 rds)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Shadow Fade",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [],
+          "target_side": "Self",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "Back 2",
+            "Stealth (2 rds)",
+            "+100% DMG (2 rds)",
+            "+8% CRIT (2 rds)",
+            "+15 DODGE (4 rds)"
+          ],
+          "self_effects": [
+            "Back 2",
+            "Stealth (2 rds)",
+            "+80% DMG (2 rds)",
+            "+4% CRIT (2 rds)",
+            "+10 DODGE (4 rds)"
+          ],
+          "effects_raw": "Back 2 | Stealth (2 rds) | +100% DMG (2 rds) | +8% CRIT (2 rds) | +15 DODGE (4 rds)",
+          "self_effects_raw": "Back 2 | Stealth (2 rds) | +80% DMG (2 rds) | +4% CRIT (2 rds) | +10 DODGE (4 rds)"
+        },
+        {
+          "name": "Thrown Dagger",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "-10%",
+          "critical_modifier": "12%",
+          "effects": [
+            "+40% DMG vs Marked",
+            "+33% DMG vs Blighted"
+          ],
+          "self_effects": [
+            "+10 ACC (4 rds)"
+          ],
+          "effects_raw": "+40% DMG vs Marked | +33% DMG vs Blighted",
+          "self_effects_raw": "+10 ACC (4 rds)"
+        },
+        {
+          "name": "Poison Dart",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-60%",
+          "critical_modifier": "11.5%",
+          "effects": [
+            "Blight (140% base) 4 pts/rd for 4 rds",
+            "-33% Blight Resist (140% base, 3 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Blight (140% base) 4 pts/rd for 4 rds | -33% Blight Resist (140% base, 3 rds)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Toxin Trickery",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [],
+          "target_side": "Self",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "Cure Blight / Bleed",
+            "+13 DODGE",
+            "+4 SPD (1 Battle)"
+          ],
+          "self_effects": [
+            "Cure Blight / Bleed",
+            "+9 DODGE",
+            "+2 SPD (1 Battle)"
+          ],
+          "effects_raw": "Cure Blight / Bleed | +13 DODGE | +4 SPD (1 Battle)",
+          "self_effects_raw": "Cure Blight / Bleed | +9 DODGE | +2 SPD (1 Battle)"
+        }
+      ]
+    },
+    {
+      "hero": "Hellion",
+      "resolve_level": 6,
+      "weapon_rank": 5,
+      "armor_rank": 5,
+      "stats": {
+        "max_hp": "46",
+        "dodge": "30",
+        "speed": "6",
+        "critical": "9",
+        "damage": "10-19",
+        "crit_bonus_buff": "+33% DMG vs Bleeding",
+        "resistances": {
+          "Stun": "100%",
+          "Blight": "100%",
+          "Bleed": "100%",
+          "Debuff": "90%",
+          "Move": "100%",
+          "Disease": "30%",
+          "Trap": "80%"
+        },
+        "deathblow_resist": "67%",
+        "movement": "1 forwards, 0 backwards."
+      },
+      "skills": [
+        {
+          "name": "Wicked Hack",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "+0%",
+          "critical_modifier": "8%",
+          "effects": [],
+          "self_effects": [],
+          "effects_raw": "",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Iron Swan",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            4
+          ],
+          "target_ranks": [
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "+0%",
+          "critical_modifier": "9%",
+          "effects": [],
+          "self_effects": [],
+          "effects_raw": "",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Barbaric YAWP!",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-100%",
+          "critical_modifier": null,
+          "effects": [
+            "Stun (150% base)"
+          ],
+          "self_effects": [
+            "-20% DMG",
+            "-3 SPD (3 rds)"
+          ],
+          "effects_raw": "Stun (150% base)",
+          "self_effects_raw": "-20% DMG | -3 SPD (3 rds)"
+        },
+        {
+          "name": "If It Bleeds",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "-35%",
+          "critical_modifier": "4%",
+          "effects": [
+            "Bleed (140% base) 4 pts/rd for 3 rds"
+          ],
+          "self_effects": [],
+          "effects_raw": "Bleed (140% base) 4 pts/rd for 3 rds",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Breakthrough",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "-50%",
+          "critical_modifier": "3%",
+          "effects": [],
+          "self_effects": [
+            "Forward 1",
+            "-10% DMG",
+            "-1 SPD (3 rds)"
+          ],
+          "effects_raw": "",
+          "self_effects_raw": "Forward 1 | -10% DMG | -1 SPD (3 rds)"
+        },
+        {
+          "name": "Adrenaline Rush",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [],
+          "target_side": "Self",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "Cure Blight / Bleed",
+            "+10 ACC",
+            "+30% DMG (4 rds)"
+          ],
+          "self_effects": [
+            "Cure Blight / Bleed",
+            "+5 ACC",
+            "+20% DMG (4 rds)"
+          ],
+          "effects_raw": "Cure Blight / Bleed | +10 ACC | +30% DMG (4 rds)",
+          "self_effects_raw": "Cure Blight / Bleed | +5 ACC | +20% DMG (4 rds)"
+        },
+        {
+          "name": "Bleed Out",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            4
+          ],
+          "target_ranks": [
+            1
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "+20%",
+          "critical_modifier": "10%",
+          "effects": [
+            "Bleed (140% base) 5 pts/rd for 3 rds"
+          ],
+          "self_effects": [
+            "-20% DMG",
+            "-3 SPD (3 rds)"
+          ],
+          "effects_raw": "Bleed (140% base) 5 pts/rd for 3 rds",
+          "self_effects_raw": "-20% DMG | -3 SPD (3 rds)"
+        }
+      ]
+    },
+    {
+      "hero": "Highwayman",
+      "resolve_level": 6,
+      "weapon_rank": 5,
+      "armor_rank": 5,
+      "stats": {
+        "max_hp": "43",
+        "dodge": "30",
+        "speed": "7",
+        "critical": "9",
+        "damage": "9-16",
+        "crit_bonus_buff": "+2 SPD",
+        "resistances": {
+          "Stun": "90%",
+          "Blight": "90%",
+          "Bleed": "90%",
+          "Debuff": "90%",
+          "Move": "90%",
+          "Disease": "30%",
+          "Trap": "100%"
+        },
+        "deathblow_resist": "67%",
+        "movement": "2 forwards, 2 backwards."
+      },
+      "skills": [
+        {
+          "name": "Wicked Slice",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "+15%",
+          "critical_modifier": "9%",
+          "effects": [],
+          "self_effects": [],
+          "effects_raw": "",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Pistol Shot",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "-15%",
+          "critical_modifier": "11.5%",
+          "effects": [
+            "+50% DMG vs Marked"
+          ],
+          "self_effects": [],
+          "effects_raw": "+50% DMG vs Marked",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Point Blank Shot",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            4
+          ],
+          "target_ranks": [
+            1
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "+50%",
+          "critical_modifier": "9%",
+          "effects": [
+            "Knockback 1 (140% base)"
+          ],
+          "self_effects": [
+            "Back 1"
+          ],
+          "effects_raw": "Knockback 1 (140% base)",
+          "self_effects_raw": "Back 1"
+        },
+        {
+          "name": "Grapeshot Blast",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            2,
+            3
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "95",
+          "damage_modifier": "-50%",
+          "critical_modifier": "-5%",
+          "effects": [
+            "+8% Crits Received (140% base, 3 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "+8% Crits Received (140% base, 3 rds)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Tracking Shot",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-80%",
+          "critical_modifier": "1%",
+          "effects": [
+            "Bypass/Remove Stealth"
+          ],
+          "self_effects": [
+            "+10 ACC",
+            "+8% CRIT",
+            "+20% DMG (1 Battle)"
+          ],
+          "effects_raw": "Bypass/Remove Stealth",
+          "self_effects_raw": "+10 ACC | +8% CRIT | +20% DMG (1 Battle)"
+        },
+        {
+          "name": "Duelist's Advance",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "-20%",
+          "critical_modifier": "9%",
+          "effects": [],
+          "self_effects": [
+            "Forward 1",
+            "Activates Riposte (3 rds) Riposte :",
+            "-15% DMG,",
+            "+5% CRIT (3 rds)"
+          ],
+          "effects_raw": "",
+          "self_effects_raw": "Forward 1 | Activates Riposte (3 rds) Riposte : | -15% DMG, | +5% CRIT (3 rds)"
+        },
+        {
+          "name": "Open Vein",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-15%",
+          "critical_modifier": "4%",
+          "effects": [
+            "Bleed (140% base) 4 pts/rd for 3 rds",
+            "-33% Bleed Resist (140% base),",
+            "-3 SPD (140% base) (3 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Bleed (140% base) 4 pts/rd for 3 rds | -33% Bleed Resist (140% base), | -3 SPD (140% base) (3 rds)",
+          "self_effects_raw": ""
+        }
+      ]
+    },
+    {
+      "hero": "Houndmaster",
+      "resolve_level": 6,
+      "weapon_rank": 5,
+      "armor_rank": 5,
+      "stats": {
+        "max_hp": "37",
+        "dodge": "30",
+        "speed": "7",
+        "critical": "8",
+        "damage": "7-13",
+        "crit_bonus_buff": "+20% Bleed Skill Chance",
+        "resistances": {
+          "Stun": "100%",
+          "Blight": "100%",
+          "Bleed": "100%",
+          "Debuff": "90%",
+          "Move": "100%",
+          "Disease": "30%",
+          "Trap": "100%"
+        },
+        "deathblow_resist": "67%",
+        "movement": "2 forwards, 2 backwards."
+      },
+      "skills": [
+        {
+          "name": "Hound's Rush",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "+0%",
+          "critical_modifier": "9%",
+          "effects": [
+            "Bleed (140% base) 2 pts/rd for 3 rds",
+            "+35% DMG vs Beast",
+            "+100% DMG vs Marked"
+          ],
+          "self_effects": [],
+          "effects_raw": "Bleed (140% base) 2 pts/rd for 3 rds | +35% DMG vs Beast | +100% DMG vs Marked",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Hound's Harry",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "-75%",
+          "critical_modifier": "-1%",
+          "effects": [
+            "Bleed (150% base) 3 pts/rd for 3 rds"
+          ],
+          "self_effects": [],
+          "effects_raw": "Bleed (150% base) 3 pts/rd for 3 rds",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Target Whistle",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "120",
+          "damage_modifier": "-100%",
+          "critical_modifier": null,
+          "effects": [
+            "Mark Target (3 rds)",
+            "-30% PROT (170% base, 4 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Mark Target (3 rds) | -30% PROT (170% base, 4 rds)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Cry Havoc",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "Stress -6 (74% base)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Stress -6 (74% base)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Guard Dog",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "+20 DODGE (3 rds)"
+          ],
+          "self_effects": [
+            "+10 DODGE (3 rds)"
+          ],
+          "effects_raw": "+20 DODGE (3 rds)",
+          "self_effects_raw": "+10 DODGE (3 rds)"
+        },
+        {
+          "name": "Lick Wounds",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_ranks": [],
+          "target_side": "Self",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "8"
+          ],
+          "self_effects": [],
+          "effects_raw": "8",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Blackjack",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-65%",
+          "critical_modifier": "9%",
+          "effects": [
+            "Stun (150% base)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Stun (150% base)",
+          "self_effects_raw": ""
+        }
+      ]
+    },
+    {
+      "hero": "Jester",
+      "resolve_level": 6,
+      "weapon_rank": 5,
+      "armor_rank": 5,
+      "stats": {
+        "max_hp": "35",
+        "dodge": "35",
+        "speed": "9",
+        "critical": "8",
+        "damage": "7-13",
+        "crit_bonus_buff": "+40% Stress Skills",
+        "resistances": {
+          "Stun": "80%",
+          "Blight": "100%",
+          "Bleed": "90%",
+          "Debuff": "100%",
+          "Move": "80%",
+          "Disease": "20%",
+          "Trap": "90%"
+        },
+        "deathblow_resist": "67%",
+        "movement": "3 forwards, 3 backwards."
+      },
+      "skills": [
+        {
+          "name": "Dirk Stab",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "+0%",
+          "critical_modifier": "9%",
+          "effects": [],
+          "self_effects": [
+            "Forward 1",
+            "Bypass Guard",
+            "Finale :",
+            "+30% DMG (8 rds)"
+          ],
+          "effects_raw": "",
+          "self_effects_raw": "Forward 1 | Bypass Guard | Finale : | +30% DMG (8 rds)"
+        },
+        {
+          "name": "Harvest",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            2,
+            3
+          ],
+          "target_ranks": [
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "-50%",
+          "critical_modifier": "4%",
+          "effects": [
+            "Bleed (140% base) 4 pts/rd for 3 rds"
+          ],
+          "self_effects": [
+            "Finale :",
+            "+30% DMG (8 rds)"
+          ],
+          "effects_raw": "Bleed (140% base) 4 pts/rd for 3 rds",
+          "self_effects_raw": "Finale : | +30% DMG (8 rds)"
+        },
+        {
+          "name": "Finale",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "160",
+          "damage_modifier": "+50%",
+          "critical_modifier": "9%",
+          "effects": [],
+          "self_effects": [
+            "Back 3",
+            "-25 DODGE",
+            "-3 SPD",
+            "+100% Stress (1 Battle)"
+          ],
+          "effects_raw": "",
+          "self_effects_raw": "Back 3 | -25 DODGE | -3 SPD | +100% Stress (1 Battle)"
+        },
+        {
+          "name": "Solo",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "145",
+          "damage_modifier": "-100%",
+          "critical_modifier": null,
+          "effects": [],
+          "self_effects": [
+            "Forward 3",
+            "Mark Self (3 rds)",
+            "+30 DODGE (4 rds)",
+            "Finale :",
+            "+75% DMG (8 rds)",
+            "Finale :",
+            "+8% CRIT (8 rds)"
+          ],
+          "effects_raw": "",
+          "self_effects_raw": "Forward 3 | Mark Self (3 rds) | +30 DODGE (4 rds) | Finale : | +75% DMG (8 rds) | Finale : | +8% CRIT (8 rds)"
+        },
+        {
+          "name": "Slice Off",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            2,
+            3
+          ],
+          "target_ranks": [
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-33%",
+          "critical_modifier": "12%",
+          "effects": [
+            "Bleed (140% base) 5 pts/rd for 3 rds"
+          ],
+          "self_effects": [
+            "Finale :",
+            "+30% DMG (8 rds)"
+          ],
+          "effects_raw": "Bleed (140% base) 5 pts/rd for 3 rds",
+          "self_effects_raw": "Finale : | +30% DMG (8 rds)"
+        },
+        {
+          "name": "Battle Ballad",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "Finale :",
+            "+30% DMG",
+            "Finale :",
+            "+8% CRIT (8 rds)"
+          ],
+          "self_effects": [
+            "Finale :",
+            "+30% DMG (8 rds)",
+            "Finale :",
+            "+8% CRIT (8 rds)"
+          ],
+          "effects_raw": "Finale : | +30% DMG | Finale : | +8% CRIT (8 rds)",
+          "self_effects_raw": "Finale : | +30% DMG (8 rds) | Finale : | +8% CRIT (8 rds)"
+        },
+        {
+          "name": "Inspiring Tune",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "Finale :",
+            "+30% DMG (8 rds)",
+            "Finale :",
+            "+8% CRIT (8 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Finale : | +30% DMG (8 rds) | Finale : | +8% CRIT (8 rds)",
+          "self_effects_raw": ""
+        }
+      ]
+    },
+    {
+      "hero": "Leper",
+      "resolve_level": 6,
+      "weapon_rank": 5,
+      "armor_rank": 5,
+      "stats": {
+        "max_hp": "63",
+        "dodge": "20",
+        "speed": "4",
+        "critical": "5",
+        "damage": "13-26",
+        "crit_bonus_buff": "+10 ACC",
+        "resistances": {
+          "Stun": "120%",
+          "Blight": "100%",
+          "Bleed": "70%",
+          "Debuff": "100%",
+          "Move": "110%",
+          "Disease": "20%",
+          "Trap": "70%"
+        },
+        "deathblow_resist": "67%",
+        "movement": "1 forwards, 0 backwards."
+      },
+      "skills": [
+        {
+          "name": "Chop",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "95",
+          "damage_modifier": "+0%",
+          "critical_modifier": "7%",
+          "effects": [],
+          "self_effects": [],
+          "effects_raw": "",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Hew",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "95",
+          "damage_modifier": "-50%",
+          "critical_modifier": "0%",
+          "effects": [],
+          "self_effects": [],
+          "effects_raw": "",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Purge",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            4
+          ],
+          "target_ranks": [
+            1
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "-40%",
+          "critical_modifier": "4%",
+          "effects": [
+            "Knockback 3 (140% base) Clear all Corpses"
+          ],
+          "self_effects": [
+            "+5 ACC (4 rds)"
+          ],
+          "effects_raw": "Knockback 3 (140% base) Clear all Corpses",
+          "self_effects_raw": "+5 ACC (4 rds)"
+        },
+        {
+          "name": "Revenge",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [],
+          "target_side": "Self",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "+15 ACC /",
+            "+35% DMG /",
+            "+11% CRIT",
+            "-10 DODGE /",
+            "+25% DMG Taken (1 Battle)"
+          ],
+          "self_effects": [
+            "+10 ACC /",
+            "+25% DMG /",
+            "+7% CRIT",
+            "-10 DODGE /",
+            "+25% DMG Taken (1 Battle)"
+          ],
+          "effects_raw": "+15 ACC / | +35% DMG / | +11% CRIT | -10 DODGE / | +25% DMG Taken (1 Battle)",
+          "self_effects_raw": "+10 ACC / | +25% DMG / | +7% CRIT | -10 DODGE / | +25% DMG Taken (1 Battle)"
+        },
+        {
+          "name": "Withstand",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [],
+          "target_side": "Self",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "Mark Self /",
+            "+30% PROT +30% Blight , Bleed , Debuff , Move Resist (1 Battle)"
+          ],
+          "self_effects": [
+            "Mark Self /",
+            "+20% PROT +30% Blight , Bleed , Debuff , Move Resist (1 Battle)"
+          ],
+          "effects_raw": "Mark Self / | +30% PROT +30% Blight , Bleed , Debuff , Move Resist (1 Battle)",
+          "self_effects_raw": "Mark Self / | +20% PROT +30% Blight , Bleed , Debuff , Move Resist (1 Battle)"
+        },
+        {
+          "name": "Solemnity",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [],
+          "target_side": "Self",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "Stress -7"
+          ],
+          "self_effects": [
+            "Stress -5"
+          ],
+          "effects_raw": "Stress -7",
+          "self_effects_raw": "Stress -5"
+        },
+        {
+          "name": "Intimidate",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-80%",
+          "critical_modifier": "0%",
+          "effects": [
+            "Bypass/Remove Stealth",
+            "-33% DMG (140% base)",
+            "-5 SPD (140% base) (3 rds)"
+          ],
+          "self_effects": [
+            "Mark Self",
+            "+4 SPD (4 rds)"
+          ],
+          "effects_raw": "Bypass/Remove Stealth | -33% DMG (140% base) | -5 SPD (140% base) (3 rds)",
+          "self_effects_raw": "Mark Self | +4 SPD (4 rds)"
+        }
+      ]
+    },
+    {
+      "hero": "Man-at-Arms",
+      "resolve_level": 6,
+      "weapon_rank": 5,
+      "armor_rank": 5,
+      "stats": {
+        "max_hp": "55",
+        "dodge": "25",
+        "speed": "5",
+        "critical": "6",
+        "damage": "8-14",
+        "crit_bonus_buff": "-33% Stress",
+        "resistances": {
+          "Stun": "100%",
+          "Blight": "90%",
+          "Bleed": "100%",
+          "Debuff": "90%",
+          "Move": "100%",
+          "Disease": "30%",
+          "Trap": "70%"
+        },
+        "deathblow_resist": "67%",
+        "movement": "2 forwards, 2 backwards."
+      },
+      "skills": [
+        {
+          "name": "Crush",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "+0%",
+          "critical_modifier": "9%",
+          "effects": [],
+          "self_effects": [],
+          "effects_raw": "",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Rampart",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "-60%",
+          "critical_modifier": "9%",
+          "effects": [
+            "Knockback 1 (140% base)",
+            "Stun (140% base)"
+          ],
+          "self_effects": [
+            "Forward 1"
+          ],
+          "effects_raw": "Knockback 1 (140% base) | Stun (140% base)",
+          "self_effects_raw": "Forward 1"
+        },
+        {
+          "name": "Bellow",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "-100%",
+          "critical_modifier": null,
+          "effects": [
+            "-10 DODGE (140% base)",
+            "-7 SPD (140% base)",
+            "+5% Crits Received while Marked (140% base) (3 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "-10 DODGE (140% base) | -7 SPD (140% base) | +5% Crits Received while Marked (140% base) (3 rds)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Defender",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "+30% PROT (4 rds)"
+          ],
+          "self_effects": [
+            "+15% PROT (4 rds)"
+          ],
+          "effects_raw": "+30% PROT (4 rds)",
+          "self_effects_raw": "+15% PROT (4 rds)"
+        },
+        {
+          "name": "Retribution",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "-75%",
+          "critical_modifier": "6.5%",
+          "effects": [],
+          "self_effects": [
+            "Mark Self (2 rds)",
+            "Activates Riposte (3 rds) Riposte :",
+            "-20% DMG,",
+            "+4% CRIT (3 rds)"
+          ],
+          "effects_raw": "",
+          "self_effects_raw": "Mark Self (2 rds) | Activates Riposte (3 rds) Riposte : | -20% DMG, | +4% CRIT (3 rds)"
+        },
+        {
+          "name": "Command",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "+10 ACC",
+            "+8% CRT",
+            "+25% DMG while Guarded (3 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "+10 ACC | +8% CRT | +25% DMG while Guarded (3 rds)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Bolster",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "+10 DODGE (1 Battle)",
+            "-20% Stress (1 Battle)"
+          ],
+          "self_effects": [],
+          "effects_raw": "+10 DODGE (1 Battle) | -20% Stress (1 Battle)",
+          "self_effects_raw": ""
+        }
+      ]
+    },
+    {
+      "hero": "Occultist",
+      "resolve_level": 6,
+      "weapon_rank": 5,
+      "armor_rank": 5,
+      "stats": {
+        "max_hp": "35",
+        "dodge": "30",
+        "speed": "8",
+        "critical": "10",
+        "damage": "7-13",
+        "crit_bonus_buff": "+25% Healing Skills",
+        "resistances": {
+          "Stun": "80%",
+          "Blight": "90%",
+          "Bleed": "100%",
+          "Debuff": "120%",
+          "Move": "80%",
+          "Disease": "40%",
+          "Trap": "70%"
+        },
+        "deathblow_resist": "67%",
+        "movement": "2 forwards, 2 backwards."
+      },
+      "skills": [
+        {
+          "name": "Sacrifical Stab",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "100",
+          "damage_modifier": "+0%",
+          "critical_modifier": "13%",
+          "effects": [
+            "+35% DMG vs Eldritch"
+          ],
+          "self_effects": [],
+          "effects_raw": "+35% DMG vs Eldritch",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Abyssal Artillery",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2
+          ],
+          "target_ranks": [
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "-33%",
+          "critical_modifier": "4%",
+          "effects": [
+            "+25% DMG vs Eldritch"
+          ],
+          "self_effects": [],
+          "effects_raw": "+25% DMG vs Eldritch",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Weakening Curse",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-75%",
+          "critical_modifier": "9%",
+          "effects": [
+            "-20% DMG (140% base)",
+            "-20% PROT (140% base) (3 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "-20% DMG (140% base) | -20% PROT (140% base) (3 rds)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Wyrd Reconstruction",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "Bleed (85% base) 3 pt/rd for 3 rds"
+          ],
+          "self_effects": [],
+          "effects_raw": "Bleed (85% base) 3 pt/rd for 3 rds",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Vulnerability Hex",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-90%",
+          "critical_modifier": "9%",
+          "effects": [
+            "Mark Target (3 rds)",
+            "-20 DODGE (140% base, 3 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Mark Target (3 rds) | -20 DODGE (140% base, 3 rds)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Hands from the Abyss",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "-50%",
+          "critical_modifier": "13%",
+          "effects": [
+            "Torch -5",
+            "Stun (150% base)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Torch -5 | Stun (150% base)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Daemon's Pull",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_ranks": [
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "-50%",
+          "critical_modifier": "9%",
+          "effects": [
+            "Pull 2 (140% base) Clear all Corpses"
+          ],
+          "self_effects": [],
+          "effects_raw": "Pull 2 (140% base) Clear all Corpses",
+          "self_effects_raw": ""
+        }
+      ]
+    },
+    {
+      "hero": "Plague Doctor",
+      "resolve_level": 6,
+      "weapon_rank": 5,
+      "armor_rank": 5,
+      "stats": {
+        "max_hp": "38",
+        "dodge": "20",
+        "speed": "9",
+        "critical": "6",
+        "damage": "7-13",
+        "crit_bonus_buff": "+20% Blight Skill Chance",
+        "resistances": {
+          "Stun": "80%",
+          "Blight": "120%",
+          "Bleed": "80%",
+          "Debuff": "110%",
+          "Move": "80%",
+          "Disease": "50%",
+          "Trap": "80%"
+        },
+        "deathblow_resist": "67%",
+        "movement": "1 forwards, 1 backwards."
+      },
+      "skills": [
+        {
+          "name": "Noxious Blast",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-80%",
+          "critical_modifier": "9%",
+          "effects": [
+            "Blight (140% base) 7 pts/rd for 3 rds",
+            "-7 ACC (140% base, 3 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Blight (140% base) 7 pts/rd for 3 rds | -7 ACC (140% base, 3 rds)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Plague Grenade",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2
+          ],
+          "target_ranks": [
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-90%",
+          "critical_modifier": "4%",
+          "effects": [
+            "Blight (140% base) 6 pts/rd for 3 rds"
+          ],
+          "self_effects": [],
+          "effects_raw": "Blight (140% base) 6 pts/rd for 3 rds",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Blinding Gas",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2
+          ],
+          "target_ranks": [
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-100%",
+          "critical_modifier": null,
+          "effects": [
+            "Stun (140% base)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Stun (140% base)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Incision",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "+0%",
+          "critical_modifier": "9%",
+          "effects": [
+            "Bleed (140% base) 4 pts/rd for 3 rds"
+          ],
+          "self_effects": [],
+          "effects_raw": "Bleed (140% base) 4 pts/rd for 3 rds",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Battlefield Medicine",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "Cure Blight / Bleed"
+          ],
+          "self_effects": [],
+          "heal": "Cure Blight / Bleed",
+          "effects_raw": "Cure Blight / Bleed",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Emboldening Vapours",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "+25% DMG",
+            "+5 SPD (1 Battle)"
+          ],
+          "self_effects": [],
+          "effects_raw": "+25% DMG | +5 SPD (1 Battle)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Disorienting Blast",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-100%",
+          "critical_modifier": null,
+          "effects": [
+            "Shuffle Single (140% base)",
+            "Stun (140% base) Clear all Corpses"
+          ],
+          "self_effects": [],
+          "effects_raw": "Shuffle Single (140% base) | Stun (140% base) Clear all Corpses",
+          "self_effects_raw": ""
+        }
+      ]
+    },
+    {
+      "hero": "Runaway",
+      "resolve_level": 6,
+      "weapon_rank": 5,
+      "armor_rank": 5,
+      "stats": {
+        "max_hp": "38",
+        "dodge": "25",
+        "speed": "7",
+        "critical": "8%",
+        "damage": "7-13",
+        "crit_bonus_buff": "",
+        "resistances": {
+          "Stun": "80%",
+          "Blight": "100%",
+          "Bleed": "100%",
+          "Debuff": "80%",
+          "Move": "90%",
+          "Disease": "90%"
+        },
+        "deathblow_resist": "67%",
+        "movement": "2 forwards, 1 backwards."
+      },
+      "skills": [
+        {
+          "name": "Searing Strike",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "+0%",
+          "critical_modifier": "6%",
+          "effects": [
+            "5",
+            "+35% DMG vs Burning"
+          ],
+          "self_effects": [],
+          "effects_raw": "5 | +35% DMG vs Burning",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Firefly",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2
+          ],
+          "target_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "-75%",
+          "critical_modifier": "7%",
+          "effects": [
+            "9",
+            "Debuff: -50% Burn Decay (140% base, 1 rd)",
+            "Torch +6"
+          ],
+          "self_effects": [],
+          "effects_raw": "9 | Debuff: -50% Burn Decay (140% base, 1 rd) | Torch +6",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Run and Hide",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [],
+          "target_side": "Self",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "Back 2",
+            "Stealth (4 rds)",
+            "Cannot be Stealthed while in Position 1 or 2",
+            "While Stealthed:",
+            "Heal 5 pts/rd for 3 rds"
+          ],
+          "self_effects": [
+            "Back 2",
+            "Stealth (4 rds)",
+            "Cannot be Stealthed while in Position 1 or 2",
+            "While Stealthed:",
+            "Heal 2 pts/rd for 2 rds"
+          ],
+          "effects_raw": "Back 2 | Stealth (4 rds) | Cannot be Stealthed while in Position 1 or 2 | While Stealthed: | Heal 5 pts/rd for 3 rds",
+          "self_effects_raw": "Back 2 | Stealth (4 rds) | Cannot be Stealthed while in Position 1 or 2 | While Stealthed: | Heal 2 pts/rd for 2 rds"
+        },
+        {
+          "name": "Ransack",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "-10%",
+          "critical_modifier": "6%",
+          "effects": [
+            "Pull 1 (140% base)",
+            "+10 ACC while Stealthed Clear all Corpses"
+          ],
+          "self_effects": [
+            "Forward 1"
+          ],
+          "effects_raw": "Pull 1 (140% base) | +10 ACC while Stealthed Clear all Corpses",
+          "self_effects_raw": "Forward 1"
+        },
+        {
+          "name": "Hearthlight",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "120",
+          "damage_modifier": "-100%",
+          "critical_modifier": null,
+          "effects": [
+            "Bypass Stealth Remove Stealth",
+            "Torch +8"
+          ],
+          "self_effects": [
+            "All Heroes:",
+            "+10 ACC",
+            "+14% CRIT versus Burning"
+          ],
+          "effects_raw": "Bypass Stealth Remove Stealth | Torch +8",
+          "self_effects_raw": "All Heroes: | +10 ACC | +14% CRIT versus Burning"
+        },
+        {
+          "name": "Controlled Burn",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-100%",
+          "critical_modifier": null,
+          "effects": [
+            "6",
+            "Torch +6 Apply Controlled Burn Debuff (4) to enemy rank"
+          ],
+          "self_effects": [],
+          "effects_raw": "6 | Torch +6 Apply Controlled Burn Debuff (4) to enemy rank",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Backdraft",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "115",
+          "damage_modifier": "-50%",
+          "critical_modifier": "11%",
+          "effects": [
+            "Bypass Guard",
+            "Requires Burn ing Target",
+            "Also Deals Damage to Position Behind Target",
+            "On Each Target:",
+            "+25% DMG per Burn Stack",
+            "Copy Burn from 1st Target to 2nd Target",
+            "Cure 1st Target Burn"
+          ],
+          "self_effects": [],
+          "effects_raw": "Bypass Guard | Requires Burn ing Target | Also Deals Damage to Position Behind Target On Each Target: | +25% DMG per Burn Stack | Copy Burn from 1st Target to 2nd Target Cure 1st Target Burn",
+          "self_effects_raw": ""
+        }
+      ]
+    },
+    {
+      "hero": "Shieldbreaker",
+      "resolve_level": 6,
+      "weapon_rank": 5,
+      "armor_rank": 5,
+      "stats": {
+        "max_hp": "36",
+        "dodge": "28",
+        "speed": "9",
+        "critical": "10",
+        "damage": "9-18",
+        "crit_bonus_buff": "+15% PROT",
+        "resistances": {
+          "Stun": "110%",
+          "Blight": "80%",
+          "Bleed": "90%",
+          "Debuff": "90%",
+          "Move": "110%",
+          "Disease": "30%",
+          "Trap": "80%"
+        },
+        "deathblow_resist": "67%",
+        "movement": "2 forwards, 2 backwards."
+      },
+      "skills": [
+        {
+          "name": "Pierce",
+          "rank": 5,
+          "stance_or_form": "Combat Abilities",
+          "range_type": "Melee",
+          "usable_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "-10%",
+          "critical_modifier": "9%",
+          "effects": [
+            "Armor Piercing"
+          ],
+          "self_effects": [
+            "Forward 1"
+          ],
+          "effects_raw": "Armor Piercing",
+          "self_effects_raw": "Forward 1"
+        },
+        {
+          "name": "Puncture",
+          "rank": 5,
+          "stance_or_form": "Combat Abilities",
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "-50%",
+          "critical_modifier": "0%",
+          "effects": [
+            "Bypass Guard / Break Guard Can't be Guarded (500% base, 2 rds)",
+            "Pull 2 (140% base)",
+            "-3 SPD (140% base, 4 rds)"
+          ],
+          "self_effects": [
+            "Forward 1"
+          ],
+          "effects_raw": "Bypass Guard / Break Guard Can't be Guarded (500% base, 2 rds) | Pull 2 (140% base) | -3 SPD (140% base, 4 rds)",
+          "self_effects_raw": "Forward 1"
+        },
+        {
+          "name": "Adder's Kiss",
+          "rank": 5,
+          "stance_or_form": "Combat Abilities",
+          "range_type": "Melee",
+          "usable_ranks": [
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "+0%",
+          "critical_modifier": "9%",
+          "effects": [
+            "Blight (140% base) 5 pts/rd for 3rds"
+          ],
+          "self_effects": [
+            "Back 1"
+          ],
+          "effects_raw": "Blight (140% base) 5 pts/rd for 3rds",
+          "self_effects_raw": "Back 1"
+        },
+        {
+          "name": "Impale",
+          "rank": 5,
+          "stance_or_form": "Combat Abilities",
+          "range_type": "Ranged",
+          "usable_ranks": [
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "-60%",
+          "critical_modifier": "-2%",
+          "effects": [
+            "Blight (140% base) 2 pts/rd for 3 rds"
+          ],
+          "self_effects": [
+            "Back 1"
+          ],
+          "effects_raw": "Blight (140% base) 2 pts/rd for 3 rds",
+          "self_effects_raw": "Back 1"
+        },
+        {
+          "name": "Expose",
+          "rank": 5,
+          "stance_or_form": "Combat Abilities",
+          "range_type": "Melee",
+          "usable_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "-40%",
+          "critical_modifier": "6.5%",
+          "effects": [
+            "Bypass/Remove Stealth",
+            "+10% Crits Received (140% base, 3 rds)",
+            "-8 SPD (140% base, 4 rds)"
+          ],
+          "self_effects": [
+            "Back 1"
+          ],
+          "effects_raw": "Bypass/Remove Stealth | +10% Crits Received (140% base, 3 rds) | -8 SPD (140% base, 4 rds)",
+          "self_effects_raw": "Back 1"
+        },
+        {
+          "name": "Captivate",
+          "rank": 5,
+          "stance_or_form": "Combat Abilities",
+          "range_type": "Ranged",
+          "usable_ranks": [
+            2,
+            3
+          ],
+          "target_ranks": [
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "-25%",
+          "critical_modifier": "8%",
+          "effects": [
+            "+60% DMG vs Marked",
+            "Blight (140% base) 5 pts/rd for 3 rds"
+          ],
+          "self_effects": [],
+          "effects_raw": "+60% DMG vs Marked | Blight (140% base) 5 pts/rd for 3 rds",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Serpent Sway",
+          "rank": 5,
+          "stance_or_form": "Combat Abilities",
+          "range_type": null,
+          "usable_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [],
+          "target_side": "Self",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "Forward 1 2 Blocks",
+            "+4 SPD (4 rds)"
+          ],
+          "self_effects": [
+            "Forward 1 2 Blocks",
+            "+1 SPD (4 rds)"
+          ],
+          "effects_raw": "Forward 1 2 Blocks | +4 SPD (4 rds)",
+          "self_effects_raw": "Forward 1 2 Blocks | +1 SPD (4 rds)"
+        }
+      ]
+    },
+    {
+      "hero": "Vestal",
+      "resolve_level": 6,
+      "weapon_rank": 5,
+      "armor_rank": 5,
+      "stats": {
+        "max_hp": "44",
+        "dodge": "20",
+        "speed": "6",
+        "critical": "5",
+        "damage": "7-14",
+        "crit_bonus_buff": "+25% Healing Skills",
+        "resistances": {
+          "Stun": "90%",
+          "Blight": "90%",
+          "Bleed": "90%",
+          "Debuff": "90%",
+          "Move": "90%",
+          "Disease": "30%",
+          "Trap": "70%"
+        },
+        "deathblow_resist": "67%",
+        "movement": "1 forwards, 1 backwards."
+      },
+      "skills": [
+        {
+          "name": "Mace Bash",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Melee",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "+0%",
+          "critical_modifier": "4%",
+          "effects": [
+            "+35% DMG vs Unholy"
+          ],
+          "self_effects": [],
+          "effects_raw": "+35% DMG vs Unholy",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Judgement",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "-25%",
+          "critical_modifier": "9%",
+          "effects": [],
+          "self_effects": [
+            "Heal 5"
+          ],
+          "effects_raw": "",
+          "self_effects_raw": "Heal 5"
+        },
+        {
+          "name": "Dazzling Light",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "-75%",
+          "critical_modifier": "9%",
+          "effects": [
+            "Torch +6",
+            "Stun (140% base)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Torch +6 | Stun (140% base)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Divine Grace",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "8-9"
+          ],
+          "self_effects": [],
+          "effects_raw": "8-9",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Divine Comfort",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": null,
+          "usable_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Ally",
+          "accuracy": null,
+          "damage_modifier": null,
+          "critical_modifier": null,
+          "effects": [
+            "4-5"
+          ],
+          "self_effects": [],
+          "effects_raw": "4-5",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Illumination",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            2,
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "target_side": "Enemy",
+          "accuracy": "110",
+          "damage_modifier": "-75%",
+          "critical_modifier": null,
+          "effects": [
+            "Bypass/Remove Stealth",
+            "Torch +10",
+            "-30 DODGE (140% base, 4 rds)"
+          ],
+          "self_effects": [],
+          "effects_raw": "Bypass/Remove Stealth | Torch +10 | -30 DODGE (140% base, 4 rds)",
+          "self_effects_raw": ""
+        },
+        {
+          "name": "Hand of Light",
+          "rank": 5,
+          "stance_or_form": null,
+          "range_type": "Ranged",
+          "usable_ranks": [
+            3,
+            4
+          ],
+          "target_ranks": [
+            1,
+            2,
+            3
+          ],
+          "target_side": "Enemy",
+          "accuracy": "105",
+          "damage_modifier": "-50%",
+          "critical_modifier": "5%",
+          "effects": [
+            "+35% DMG vs Unholy"
+          ],
+          "self_effects": [
+            "+10 ACC",
+            "+35% DMG (4 rds)"
+          ],
+          "effects_raw": "+35% DMG vs Unholy",
+          "self_effects_raw": "+10 ACC | +35% DMG (4 rds)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+R24 43 wicked_hack->151 = confirmed
+R25 43 wicked_hack->151 = confirmed
+R26 43 adrenaline_rush->43 = confirmed
+R26 44 wicked_slice->151 = unconfirmed ACTION_UNCONFIRMED
+  !! stop to inspect
