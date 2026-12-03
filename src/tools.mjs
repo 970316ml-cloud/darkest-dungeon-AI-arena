@@ -1,8 +1,83 @@
 import {compactState,agentState} from './rules.mjs';
+import {nativeTownOperationSchemas} from './town-native-operations.mjs';
 const str={type:'string'}, integer={type:'integer'};
 const detail={enum:['agent','full']};
 const project=(s,args)=>args.include_raw?compactState(s,true):args.detail==='full'?compactState(s):agentState(s);
 const schema=(properties={},required=[])=>({type:'object',properties,required,additionalProperties:false});
+const id={type:'string',minLength:1};
+const partyOperation=schema({
+  action:{enum:['party']},
+  hero_guids:{type:'array',items:id,minItems:4,maxItems:4,uniqueItems:true,description:'按前排到后排排列的四名英雄 GUID。'}
+},['action','hero_guids']);
+const slot={type:'integer',minimum:1,maximum:4,description:'1 为前排，4 为后排。'};
+const partySlotOperation=schema({action:{enum:['party_slot']},hero_guid:id,slot},['action','hero_guid','slot']);
+const partySlotStep=schema({action:{enum:['party']},hero:id,slot},['action','hero','slot']);
+const equipSkill=schema({action:{enum:['equip_skill']},hero_guid:id,skill_id:id,equipped:{type:'boolean'}},
+  ['action','hero_guid','skill_id','equipped']);
+const openEmbark=schema({action:{enum:['open_embark']}},['action']);
+const openProvision=schema({action:{enum:['open_provision']}},['action']);
+const closeEmbark=schema({action:{enum:['close_embark']}},['action']);
+const closeProvision=schema({action:{enum:['close_provision']}},['action']);
+const crossRaidDoor=schema({action:{enum:['raid_cross_door']},target_area_id:{type:'integer',minimum:-2147483648,maximum:2147483647},
+  target_tile:{type:'integer',minimum:0,maximum:2147483647}},['action','target_area_id','target_tile']);
+const walkRaidTile=schema({action:{enum:['raid_walk_tile']},area_id:{type:'integer',minimum:-2147483648,maximum:2147483647},
+  target_tile:{type:'integer',minimum:0,maximum:2147483647}},['action','area_id','target_tile']);
+const clearRaidObstacle=schema({action:{enum:['raid_clear_obstacle']},area_id:{type:'integer',minimum:-2147483648,maximum:2147483647},
+  tile:{type:'integer',minimum:0,maximum:2147483647},method:{enum:['shovel','bare_hands']}},['action','area_id','tile','method']);
+const raidCombatAct=schema({action:{enum:['raid_combat_act']},hero_guid:id,round:{type:'integer',minimum:1},
+  initiative_cursor:{type:'integer',minimum:0},skill_id:id,target_guid:id,target_kind:{enum:['hero','monster']}},
+  ['action','hero_guid','round','initiative_cursor','skill_id','target_guid','target_kind']);
+const takeRaidLoot=schema({action:{enum:['raid_take_loot']}},['action']);
+const ackRaidTutorial=schema({action:{enum:['raid_ack_tutorial']},tutorial_id:id},['action','tutorial_id']);
+const feedRaidParty=schema({action:{enum:['raid_feed_party']},area_id:walkRaidTile.properties.area_id,
+  tile:walkRaidTile.properties.target_tile,expected_food:{type:'integer',minimum:0,maximum:2147483647}},
+  ['action','area_id','tile','expected_food']);
+const useRaidTorch=schema({action:{enum:['raid_use_torch']}},['action']);
+const resumeRaid=schema({action:{enum:['resume_raid']}},['action']);
+const retreatRaid=schema({action:{enum:['retreat_raid']},quest_id:id},['action','quest_id']);
+const finishRaid=schema({action:{enum:['finish_raid']},quest_id:id},['action','quest_id']);
+const returnToTown=schema({action:{enum:['return_to_town']}},['action']);
+const ackTownEvent=schema({action:{enum:['ack_town_event']}},['action']);
+const closeActivityLog=schema({action:{enum:['close_activity_log']}},['action']);
+const depart=schema({action:{enum:['depart']}},['action']);
+const selectQuest=schema({action:{enum:['select_quest']},quest_instance_id:id},['action','quest_instance_id']);
+const upgradeBuilding={enum:['guild','blacksmith']};
+const openUpgradeFacility=schema({action:{enum:['open_upgrade_facility']},facility_id:upgradeBuilding},['action','facility_id']);
+const closeUpgradeFacility=schema({action:{enum:['close_upgrade_facility']},facility_id:upgradeBuilding},['action','facility_id']);
+const selectUpgradeHero=schema({action:{enum:['select_upgrade_hero']},facility_id:upgradeBuilding,hero_guid:id},['action','facility_id','hero_guid']);
+const openStagecoach=schema({action:{enum:['open_stagecoach']}},['action']);
+const closeStagecoach=schema({action:{enum:['close_stagecoach']}},['action']);
+const treatmentTarget={activity_id:{enum:['treatment','disease_treatment']},seat_id:id,hero_guid:id};
+const treatmentChoice={trait_id:id,mode:{type:'integer',enum:[1,2],description:'1 锁定怪癖，2 移除怪癖或治疗疾病。'}};
+const treat=schema({action:{enum:['treat']},facility_id:{enum:['sanitarium']},...treatmentTarget,...treatmentChoice,
+  expected_cost:schema({gold:{type:'integer',minimum:0,maximum:Number.MAX_SAFE_INTEGER}},['gold'])},
+  ['action','facility_id',...Object.keys(treatmentTarget),...Object.keys(treatmentChoice),'expected_cost']);
+const preparationOperations=[openEmbark,openProvision,closeEmbark,closeProvision,retreatRaid,finishRaid,returnToTown,selectQuest,
+  ackTownEvent,closeActivityLog,openUpgradeFacility,closeUpgradeFacility,selectUpgradeHero,depart,equipSkill,openStagecoach,closeStagecoach,
+  treat,crossRaidDoor,walkRaidTile,clearRaidObstacle,raidCombatAct,takeRaidLoot,ackRaidTutorial,feedRaidParty,
+  useRaidTorch,resumeRaid];
+const includeActions={type:'boolean',description:'在状态中包含此刻可用的语义动作及其对象 ID。'};
+const nativeTownTools=[
+ {name:'dd_town_native_state',description:'从已配置的离线城镇桥接读取庄园身份、载入代次、英雄 GUID、钱包和当前队伍顺序，取得本次观测的 state_token。',inputSchema:schema({include_available_actions:includeActions})},
+ {name:'dd_town_native_operation',description:'按 ID 预览一项操作。传 execute:true 后复核状态并派发，使用同一 operation_id 查询结果。操作须由当前状态声明支持。',inputSchema:schema({
+   operation:{oneOf:[partyOperation,partySlotOperation,...preparationOperations,...nativeTownOperationSchemas]},
+   state_token:id,operation_id:id,execute:{type:'boolean'}
+ },['operation','state_token','operation_id'])},
+ {name:'dd_town_native_receipt',description:'按 operation_id 查询派发回执。遇到超时，用原 ID 查询。',inputSchema:schema({operation_id:id},['operation_id'])},
+ {name:'dd_town_native_treatment_quote',description:'按英雄 GUID、疗养院活动和席位读取当前治疗选项。同时指定 trait_id 和 mode 时返回该治疗的实时价格与资格。',inputSchema:{
+   ...schema({state_token:id,...treatmentTarget,...treatmentChoice},['state_token',...Object.keys(treatmentTarget)]),
+   dependentRequired:{trait_id:['mode'],mode:['trait_id']}
+ }},
+ {name:'dd_town_native_combat_options',description:'读取当前原生战斗回合的已装备技能。指定 skill_id 时读取同一回合的游戏合法目标。',
+  inputSchema:schema({state_token:id,skill_id:id},['state_token'])},
+ {name:'dd_town_observe',description:'读取离线桥接状态。默认 live 要求游戏实机读回，契约模拟须显式传 native。可请求当前可用的按 ID 操作。',inputSchema:schema({
+   source:{enum:['live','native']},include_available_actions:includeActions
+ })},
+ {name:'dd_town_run',description:'用 game_command 按 ID 执行一项城镇步骤。编队填写英雄 GUID 与席位，其他步骤填写其设施、活动或物品 ID。默认预览。执行后可用 run_id 查询原生回执。',inputSchema:schema({
+   backend:{enum:['game_command']},run_id:id,state_token:id,execute:{type:'boolean'},
+   steps:{type:'array',items:{oneOf:[partySlotStep,...preparationOperations,...nativeTownOperationSchemas]},minItems:1,maxItems:1}
+ },['backend','run_id','state_token','steps'])}
+];
 export const tools=[
  {name:'dd_status',description:'检查游戏进程、MCP配置与校准状态。',inputSchema:schema()},
  {name:'dd_bridge_status',description:'只读探测已注入桥接及游戏主线程响应；不会自动注入，也不会发送技能、鼠标或按键事件。semantic_skill_selection表示按技能ID选择能力，校准状态另见input_calibrated与semantic_selection_calibrated。',inputSchema:schema()},
@@ -19,21 +94,53 @@ export const tools=[
  {name:'dd_scan_value',description:'只读扫描Darkest.exe内存中的i32/f32精确数值，用于校准HP/压力等。返回地址候选；改变数值后传入candidates缩小结果。不会修改内存。',inputSchema:schema({type:{enum:['i32','f32']},value:{type:'number'},limit:{type:'integer',minimum:1,maximum:10000},candidates:{type:'array',items:str,maxItems:10000}},['type','value'])}
 ];
 export function validate(value,s,path='arguments') {
+ if(s.oneOf){
+   const variant=s.oneOf.find(option=>option.properties.action.enum.includes(value?.action));
+   if(!variant)throw Error(path+'.action: unknown native town operation');
+   return validate(value,variant,path);
+ }
  if(s.enum&&!s.enum.includes(value))throw Error(path+': invalid enum');
  if(s.type==='object') {
    if(!value||typeof value!=='object'||Array.isArray(value))throw Error(path+': object required');
    for(const k of s.required??[])if(!(k in value))throw Error(path+'.'+k+': required');
    for(const[k,v]of Object.entries(value)){if(!s.properties[k])throw Error(path+'.'+k+': unknown');validate(v,s.properties[k],path+'.'+k);}
  } else if(s.type==='array') {
-   if(!Array.isArray(value)||value.length>(s.maxItems??Infinity))throw Error(path+': invalid array');
+   if(!Array.isArray(value)||value.length<(s.minItems??0)||value.length>(s.maxItems??Infinity))throw Error(path+': invalid array');
+   if(s.uniqueItems&&new Set(value).size!==value.length)throw Error(path+': duplicate items');
    for(const x of value)validate(x,s.items,path+'[]');
  } else if(s.type==='integer'||s.type==='number') {
    if(typeof value!=='number'||!Number.isFinite(value)||s.type==='integer'&&!Number.isInteger(value)||value<(s.minimum??-Infinity)||value>(s.maximum??Infinity))throw Error(path+': invalid number');
  } else if(s.type&&typeof value!==s.type)throw Error(path+': '+s.type+' required');
+ else if(s.minLength!==undefined&&value.length<s.minLength)throw Error(path+': empty string');
+}
+export function toolsFor(engine){
+ const backend=engine.config?.town_backend;
+ if(backend===undefined&&engine.config?.town_native!==undefined)throw Error('Set town_backend explicitly when configuring town_native');
+ if(backend===undefined)return tools;
+ if(backend==='native')return nativeTownTools;
+ throw Error('Unknown town_backend: '+backend);
 }
 export async function callTool(engine,name,args,signal) {
- const tool=tools.find(t=>t.name===name);if(!tool)throw Error('Unknown tool '+name);
+ const available=toolsFor(engine);
+ const tool=available.find(t=>t.name===name);
+ if(!tool)throw Error((available===nativeTownTools?'Tool unavailable in the native town backend: ':'Unknown tool ')+name);
  validate(args,tool.inputSchema);
+ if(available===nativeTownTools){
+   const {callNativeTownTool}=await import('./town-native.mjs');
+   if(name==='dd_town_observe'){
+     const state=await callNativeTownTool(engine,'dd_town_native_state',args,signal);
+     if(args.source!=='native'&&state.live!==true)throw Error('NATIVE_LIVE_STATE_REQUIRED: contract observations require source=native');
+     return state;
+   }
+   if(name==='dd_town_run'){
+     const [step]=args.steps;
+     const operation=step.action==='party'?{action:'party_slot',hero_guid:step.hero,slot:step.slot}:step;
+     name='dd_town_native_operation';
+     args={operation_id:args.run_id,state_token:args.state_token,execute:args.execute,operation};
+   }
+   const result=await callNativeTownTool(engine,name,args,signal);
+   return result.operation_id?{...result,run_id:result.operation_id}:result;
+ }
  switch(name) {
    case 'dd_status':return engine.doctor();
    case 'dd_bridge_status':return engine.bridge('bridge_probe');

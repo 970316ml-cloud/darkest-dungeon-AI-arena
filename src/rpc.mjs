@@ -1,7 +1,7 @@
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {Engine,loadConfig} from './engine.mjs';
-import {tools,callTool,isActionFailure} from './tools.mjs';
+import {toolsFor,callTool,isActionFailure} from './tools.mjs';
 import {BUILD} from './build.mjs';
 const dir=path.dirname(fileURLToPath(import.meta.url));
 export const maxMessageBytes=2*1024*1024;
@@ -11,6 +11,8 @@ export function createEngine(){
  return new Engine(loadConfig(config));
 }
 export function createRpcSession(engine,{versions=['2024-11-05','2025-03-26','2025-06-18']}={}){
+ const tools=toolsFor(engine);
+ const nativeTown=engine.config?.town_backend==='native';
  const active=new Map();
  let initialized=false,negotiated='2025-06-18';
  const error=rpcError;
@@ -26,8 +28,11 @@ export function createRpcSession(engine,{versions=['2024-11-05','2025-03-26','20
     let result;
     if(q.method==='initialize') {
       negotiated=versions.includes(q.params?.protocolVersion)?q.params.protocolVersion:'2025-06-18';initialized=true;
-      if(process.env.DD_MCP_NO_MONITOR!=='1')engine.startMonitoring();
-      result={protocolVersion:negotiated,capabilities:{tools:{}},serverInfo:{name:'darkest-dungeon-agent',version:BUILD.version},instructions:'Use dd_wait_player_turn, then dd_act with its turn_token. If continues_turn is true, continue the same hero with the NEW returned token. Hero sacrifice is a separate irreversible interaction requiring dd_choose_sacrifice and its choice_token. A save snapshot never grants permission to act. Rejected/interrupted/unconfirmed actions are tool errors; inspect the structured reason. Do not retry dispatched or persistently blocked actions.'};
+      if(!nativeTown&&process.env.DD_MCP_NO_MONITOR!=='1')engine.startMonitoring();
+      const instructions=nativeTown
+      ? 'Use dd_town_observe with source:live for the game or source:native for the configured contract peer. Request include_available_actions to see ID operations. dd_town_native_state reads the configured provider directly. Pass state_token to dd_town_run with backend:game_command, one step and run_id, or to dd_town_native_operation with operation_id. Preview first, then execute with execute:true. After a timeout query dd_town_native_receipt with operation_id equal to the run_id. Party ranks run from front to back.'
+      : 'Use dd_wait_player_turn, then dd_act with its turn_token. If continues_turn is true, continue the same hero with the NEW returned token. Hero sacrifice is a separate irreversible interaction requiring dd_choose_sacrifice and its choice_token. A save snapshot never grants permission to act. Rejected/interrupted/unconfirmed actions are tool errors; inspect the structured reason. Do not retry dispatched or persistently blocked actions.';
+      result={protocolVersion:negotiated,capabilities:{tools:{}},serverInfo:{name:'darkest-dungeon-agent',version:BUILD.version},instructions};
     } else if(q.method==='ping')result={};
     else if(!initialized)return error(q.id,-32002,'Initialize first');
     else if(q.method==='tools/list')result={tools};

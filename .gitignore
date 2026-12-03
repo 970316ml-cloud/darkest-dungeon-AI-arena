@@ -1,4 +1,7 @@
 native/obj/
+/town-host/bin/
+/town-host/obj/
+/config.town-local.json
 research/
 state/
 node_modules/
